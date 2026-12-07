@@ -97,8 +97,18 @@ edition: Launchkit Pro, 19 USD on Gumroad (live demo linked above).
 
 - **Vercel:** import the repo at vercel.com/new; no settings needed.
 - **Netlify:** build command `npm run build`, publish directory `out`.
-- **GitHub Pages / Cloudflare Pages / S3:** upload the contents of `out/`. For a
-  GitHub Pages project site, set `basePath` in `next.config.ts` to `/<repo-name>`.
+- **GitHub Pages:** the included workflow `.github/workflows/pages.yml` builds and
+  deploys on every push to `main`. In your repo go to Settings > Pages and set
+  Source to "GitHub Actions"; that's all. It sets `NEXT_PUBLIC_BASE_PATH` to
+  `/<repo-name>` for you. For a custom domain, remove that `env` block.
+- **Cloudflare Pages / S3 / any static host:** upload the contents of `out/`. If the
+  site lives under a sub-path, build with `NEXT_PUBLIC_BASE_PATH=/sub-path`.
+
+Building on Windows? Next.js 16.5 writes some prefetch files as folders there
+([vercel/next.js#85374](https://github.com/vercel/next.js/issues/85374)).
+`scripts/fix-export-paths.mjs` runs after every build and flattens them; on macOS
+and Linux it does nothing. In Git Bash, pass the sub-path with `MSYS_NO_PATHCONV=1`,
+otherwise Git Bash turns `/sub-path` into a Windows path.
 
 Need API routes, auth or server actions later? Remove `output: "export"` from
 `next.config.ts` and deploy to a host that runs Next.js.

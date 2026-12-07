@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/fix-export-paths.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "preview": "npx --yes serve@14 out"
