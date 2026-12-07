@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/*
+ * ---------------------------------------------------------------------------
+ *  THEME COLORS
+ * ---------------------------------------------------------------------------
+ *  Change the brand by editing the variables below. Light values live in
+ *  :root, dark values in [data-theme="dark"]. Every component uses these
+ *  through Tailwind classes such as `bg-bg`, `text-fg`, `bg-accent`.
+ *
+ *  --bg            page background
+ *  --elevated      cards, mockup windows, menus
+ *  --subtle        quiet fills (chips, hover states)
+ *  --fg            main text
+ *  --muted         secondary text (keep >= 4.5:1 contrast with --bg)
+ *  --faint         tertiary text, captions (keep >= 4.5:1 contrast)
+ *  --line          hairline borders
+ *  --line-strong   stronger borders, inputs
+ *  --primary       main button background (+ --primary-fg for its text)
+ *  --accent        brand color: links, highlights, focus ring
+ *  --accent-fg     text placed on top of --accent
+ *  --accent-soft   translucent accent for glows and soft fills
+ *  --highlight     secondary pop color used sparingly in visuals
+ * ---------------------------------------------------------------------------
+ */
+:root {
+  --bg: #f7f7f4;
+  --elevated: #ffffff;
+  --subtle: #efefea;
+  --fg: #0e0e12;
+  --muted: #4f5058;
+  --faint: #66676f;
+  --line: #e4e4de;
+  --line-strong: #d3d3cb;
+  --primary: #0e0e12;
+  --primary-fg: #ffffff;
+  --accent: #5b3df5;
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(91 61 245 / 0.12);
+  --highlight: #c6f432;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #09090c;
+  --elevated: #111116;
+  --subtle: #18181e;
+  --fg: #f3f3ef;
+  --muted: #a7a8b1;
+  --faint: #8c8d96;
+  --line: #222229;
+  --line-strong: #31313a;
+  --primary: #f3f3ef;
+  --primary-fg: #09090c;
+  --accent: #a194ff;
+  --accent-fg: #0b0b10;
+  --accent-soft: rgb(161 148 255 / 0.14);
+  --highlight: #c6f432;
+  color-scheme: dark;
+}
+
+/* `dark:` utilities follow the data-theme attribute, not the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elevated: var(--elevated);
+  --color-subtle: var(--subtle);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-highlight: var(--highlight);
+
+  /* Fonts are loaded in src/app/layout.tsx via next/font. */
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-code), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Page width + side padding used by every section. */
+@utility container-x {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Fine background grid used behind the hero and final CTA. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility mask-fade-b {
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 600;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@utility animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@utility animate-draw {
+  stroke-dasharray: 600;
+  animation: draw 2.2s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@utility animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
