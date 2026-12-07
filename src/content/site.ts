@@ -109,7 +109,7 @@ export const site = {
     eyebrow: "Launchkit Lite",
     title: "Need the full landing page?",
     text: "This free Lite edition ships the navigation, hero, features and footer. Launchkit Pro adds a logo strip, a three-step how-it-works section, pricing with a monthly/yearly switch, testimonial placeholders, an accessible FAQ accordion and a final call to action.",
-    cta: { label: "See Launchkit Pro", href: "https://kastratidev.github.io/launchkit/" },
+    cta: { label: "See Launchkit Pro", href: "https://florentkastrati.gumroad.com/l/jgobi" },
   },
 
   // -------------------------------------------------------------------------

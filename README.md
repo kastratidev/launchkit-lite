@@ -71,7 +71,7 @@ Open http://localhost:3000.
 ## Lite vs. Pro
 
 Launchkit Lite is a complete, usable page. If you need more sections, there is a paid
-edition (live demo linked above; checkout opens shortly).
+edition: Launchkit Pro, 19 USD on Gumroad (live demo linked above).
 
 | | Lite (free, MIT) | Launchkit Pro (19 USD) |
 | --- | :---: | :---: |
@@ -88,8 +88,8 @@ edition (live demo linked above; checkout opens shortly).
 | Full README: colors, fonts, deploy guides | short | full |
 | License | MIT | commercial, unlimited own and client projects |
 
-**Get Launchkit Pro:** https://kastratidev.github.io/launchkit/
-<!-- Replace with the Gumroad product URL once the store is live. -->
+**Get Launchkit Pro (19 USD):** https://florentkastrati.gumroad.com/l/jgobi  
+**Live demo of Pro:** https://kastratidev.github.io/launchkit/
 
 ## Deploy
 
