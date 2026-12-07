@@ -97,10 +97,10 @@ edition: Launchkit Pro, 19 USD on Gumroad (live demo linked above).
 
 - **Vercel:** import the repo at vercel.com/new; no settings needed.
 - **Netlify:** build command `npm run build`, publish directory `out`.
-- **GitHub Pages:** the included workflow `.github/workflows/pages.yml` builds and
-  deploys on every push to `main`. In your repo go to Settings > Pages and set
-  Source to "GitHub Actions"; that's all. It sets `NEXT_PUBLIC_BASE_PATH` to
-  `/<repo-name>` for you. For a custom domain, remove that `env` block.
+- **GitHub Pages:** copy `docs/github-pages.yml` to `.github/workflows/pages.yml`.
+  It builds and deploys on every push to `main`. In your repo go to Settings > Pages
+  and set Source to "GitHub Actions"; that's all. It sets `NEXT_PUBLIC_BASE_PATH`
+  to `/<repo-name>` for you. For a custom domain, remove that `env` block.
 - **Cloudflare Pages / S3 / any static host:** upload the contents of `out/`. If the
   site lives under a sub-path, build with `NEXT_PUBLIC_BASE_PATH=/sub-path`.
 
